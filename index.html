@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>JCI Registration Form</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=SF+Pro+Display:wght@300;400;500;600;700&display=swap');
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #e0e5ec;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .form-container {
+      background: #e0e5ec;
+      border-radius: 30px;
+      box-shadow:
+        8px 8px 16px #a3b1c6,
+        -8px -8px 16px #ffffff;
+      padding: 50px 40px;
+      width: 100%;
+      max-width: 420px;
+      position: relative;
+      animation: slideUp 0.8s ease-out;
+    }
+
+    .form-container:hover {
+      box-shadow:
+        10px 10px 20px #a3b1c6,
+        -10px -10px 20px #ffffff,
+        0 0 25px rgba(0,0,0,0.05);
+      transition: box-shadow 0.4s ease-in-out;
+    }
+
+    .logo {
+      display: block;
+      margin: 0 auto 20px;
+      width: 100px;
+      height: auto;
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(50px) scale(0.95);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    h2 {
+      text-align: center;
+      color: #007AFF; /* Changed to blue */
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      letter-spacing: -0.5px;
+    }
+
+    .subtitle {
+      text-align: center;
+      color: #6e6e73;
+      font-size: 16px;
+      font-weight: 400;
+      margin-bottom: 32px;
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 600;
+      color: #1d1d1f;
+      font-size: 15px;
+      letter-spacing: -0.24px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 16px 18px;
+      border: none;
+      border-radius: 16px;
+      font-size: 16px;
+      background: #e0e5ec;
+      color: #1d1d1f;
+      box-shadow:
+        inset 6px 6px 10px #c1c9d6,
+        inset -6px -6px 10px #ffffff;
+      transition: all 0.2s ease;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      box-shadow:
+        inset 4px 4px 6px #c1c9d6,
+        inset -4px -4px 6px #ffffff;
+      border: 1px solid #007AFF; /* Added blue border on focus */
+    }
+
+    select {
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+      background-position: right 16px center;
+      background-repeat: no-repeat;
+      background-size: 16px;
+      cursor: pointer;
+    }
+
+    button {
+      margin-top: 24px;
+      width: 100%;
+      padding: 16px;
+      background: #007AFF; /* Changed to blue */
+      color: white;
+      font-size: 17px;
+      font-weight: bold;
+      border: none;
+      border-radius: 16px;
+      cursor: pointer;
+      box-shadow:
+        6px 6px 12px #a3b1c6,
+        -6px -6px 12px #ffffff;
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        4px 4px 8px #a3b1c6,
+        -4px -4px 8px #ffffff;
+      background: #0062CC; /* Darker blue on hover */
+    }
+
+    button:active {
+      box-shadow:
+        inset 4px 4px 6px #a3b1c6,
+        inset -4px -4px 6px #ffffff;
+    }
+
+    .loading-spinner {
+      display: none;
+      width: 20px;
+      height: 20px;
+      border: 2px solid transparent;
+      border-top: 2px solid #007AFF;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin: 0 auto;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .success {
+      margin-top: 20px;
+      padding: 16px;
+      background: rgba(52, 199, 89, 0.1);
+      border-radius: 12px;
+      color: #30d158;
+      text-align: center;
+      font-weight: 500;
+      font-size: 15px;
+      opacity: 0;
+      transform: scale(0.8) translateY(10px);
+      transition: all 0.4s ease;
+    }
+
+    .success.show {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+
+    .success.error {
+      background: rgba(255, 59, 48, 0.1);
+      color: #ff3b30;
+    }
+  </style>
+</head>
+<body>
+  <div class="form-container">
+    <img src="https://10000codeurs.com/storage/2024/12/Logo_JCI_Benin.webp" alt="JCI Benin Logo" class="logo">
+    <h2>JCI Bénin</h2>
+    <p class="subtitle">Inscription des Membres</p>
+
+    <form id="jciForm">
+      <div class="form-group">
+        <label for="name">Nom Complet</label>
+        <input type="text" id="name" name="name" placeholder="Votre nom complet" required>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Adresse Email</label>
+        <input type="email" id="email" name="email" placeholder="votre.email@exemple.com" required>
+      </div>
+
+      <div class="form-group">
+        <label for="profession">Profession</label>
+        <input type="text" id="profession" name="profession" placeholder="Votre profession" required>
+      </div>
+
+      <div class="form-group">
+        <label for="city">Ville (Bénin)</label>
+        <select id="city" name="city" required>
+          <option value="">Sélectionnez votre ville</option>
+          <option>Cotonou</option>
+          <option>Porto-Novo</option>
+          <option>Parakou</option>
+          <option>Abomey</option>
+          <option>Bohicon</option>
+          <option>Djougou</option>
+          <option>Natitingou</option>
+          <option>Lokossa</option>
+          <option>Kandi</option>
+          <option>Ouidah</option>
+          <option>Comé</option>
+          <option>Savalou</option>
+          <option>Sakété</option>
+          <option>Malanville</option>
+          <option>Nikki</option>
+          <option>Pobè</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="phone">Numéro de Téléphone</label>
+        <input type="tel" id="phone" name="phone" placeholder="+229 XX XX XX XX" required>
+      </div>
+
+      <div class="form-group">
+        <label for="position">Poste dans l'Organisation</label>
+        <input type="text" id="position" name="position" placeholder="Ex: Membre, Secrétaire, Président..." required>
+      </div>
+
+      <button type="submit" id="submitBtn">
+        <span class="btn-text">Soumettre</span>
+        <div class="loading-spinner"></div>
+      </button>
+
+      <div class="success" id="successMessage"></div>
+    </form>
+  </div>
+
+  <script>
+    const form = document.getElementById('jciForm');
+    const successMessage = document.getElementById('successMessage');
+    const submitBtn = document.getElementById('submitBtn');
+    const btnText = submitBtn.querySelector('.btn-text');
+    const spinner = submitBtn.querySelector('.loading-spinner');
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      submitBtn.classList.add('loading');
+      btnText.style.opacity = '0';
+      spinner.style.display = 'block';
+
+      const timestamp = new Date().toISOString();
+      const formData = {
+        name: form.name.value,
+        email: form.email.value,
+        profession: form.profession.value,
+        city: form.city.value,
+        phone: form.phone.value,
+        position: form.position.value,
+        timestamp: timestamp
+      };
+
+      fetch('https://script.google.com/macros/s/AKfycbzlL8pf-pewXbHOoxZI0eSQeXHRLMgndQST79p__cQ9I3WA8wH7DeSViNF3BLeC3vswbg/exec', {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: {
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify(formData)
+      }).then(() => {
+        setTimeout(() => {
+          submitBtn.classList.remove('loading');
+          btnText.style.opacity = '1';
+          spinner.style.display = 'none';
+
+          successMessage.textContent = "✨ Inscription réussie ! Bienvenue dans la famille JCI !";
+          successMessage.classList.add('show');
+
+          setTimeout(() => {
+            form.reset();
+          }, 1000);
+
+          setTimeout(() => {
+            successMessage.classList.remove('show');
+          }, 5000);
+
+        }, 1500);
+
+      }).catch(err => {
+        setTimeout(() => {
+          submitBtn.classList.remove('loading');
+          btnText.style.opacity = '1';
+          spinner.style.display = 'none';
+
+          successMessage.textContent = "❌ Une erreur s'est produite. Veuillez réessayer.";
+          successMessage.classList.add('show', 'error');
+
+          setTimeout(() => {
+            successMessage.classList.remove('show', 'error');
+          }, 4000);
+
+        }, 1500);
+      });
+    });
+  </script>
+</body>
+</html>
